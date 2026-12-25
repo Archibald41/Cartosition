@@ -98,11 +98,12 @@ h1 {
 
 .hand-container {
     display: flex;
+    flex-direction: row;      /* Place les deux groupes côte à côte */
     justify-content: center;
-    margin-bottom: 15px;
-    flex-direction: column;
-    align-items: center;
+    align-items: stretch;     /* Donne la même hauteur aux deux boîtes */
+    flex-wrap: wrap;          /* Passe à la ligne seulement si l'écran est trop étroit */
     gap: 16px;
+    margin-bottom: 15px;
 }
 
 .card-group {
@@ -110,19 +111,29 @@ h1 {
     padding: 15px;
     border-radius: 10px;
     text-align: center;
-    width: 100%;
-    text-align: center;
+    flex: 1 1 300px;          /* Partage l'espace équitablement au lieu de prendre 100% */
+    flex: 0 1 auto;
 }
+
 
 #note-cards,
 #rhythm-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 55px); /* 4 cartes par ligne (même largeur que .card) */
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+/* #rhythm-cards {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
     width: 100%;
     margin-bottom: 12px;
-}
+} */
 
 .cards {
     display: flex;
