@@ -24,10 +24,26 @@ h1 {
     font-size: 1.2em;
 }
 
-.player-score.active {
+.player-box {
+    color: #000000;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+.player-box.active {
     font-weight: bold;
     color: #e74c3c;
     border-bottom: 3px solid #e74c3c;
+}
+
+#players-container,
+.scores-container {
+    display: flex;
+    flex-direction: row;      /* Place les joueurs sur la même ligne */
+    justify-content: center;  /* Centre l'ensemble horizontalement */
+    align-items: center;
+    gap: 35px;                /* Espace entre chaque joueur */
+    flex-wrap: wrap;          /* Passe à la ligne seulement si l'écran est trop petit */
 }
 
 .stage {
@@ -232,6 +248,17 @@ button.undo-btn:hover {
     background-color: #d35400;
 }
 
+#player-count {
+    padding: 8px 10px;
+    font-size: 0.95rem;
+    border-radius: 6px;
+    border: 1px solid #bdc3c7;
+    background-color: #fff;
+    color: #2c3e50;
+    font-weight: bold;
+    cursor: pointer;
+}
+
 button.new-game-btn {
     background-color: #c0392b;
 }
@@ -240,11 +267,11 @@ button.new-game-btn:hover {
     background-color: #962d22;
 }
 
-button.end-game-btn {
+button.play-btn {
     background-color: #27ae60;
 }
 
-button.end-game-btn:hover {
+button.play-btn:hover {
     background-color: #1e8449;
 }
 

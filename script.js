@@ -10,8 +10,9 @@ const noteY = {
 
 let accords = [];
 let currentChord = null;
+let numPlayers = 2;
 let currentPlayer = 1;
-let scores = { 1: 0, 2: 0 };
+let scores = {};
 let currentBeat = 0;
 
 let selectedNote = null;
@@ -30,14 +31,30 @@ let activeOscillators = [];
 function initGame() {
     accords = GAME_DATA.accords;
     renderCards(GAME_DATA.notes, GAME_DATA.rythmes);
+    
+    // Initialise par défaut avec la valeur du menu déroulant (2 joueurs)
+    const countSelect = document.getElementById('player-count');
+    numPlayers = countSelect ? Number(countSelect.value) : 2;
+    scores = {};
+    for (let i = 1; i <= numPlayers; i++) {
+        scores[i] = 0;
+    }
+    renderScoreBoxes();
     nextMeasure(false);
 }
 
 function newGame() {
     if (!confirm('Recommencer une nouvelle partie ?')) return;
 
-    // 1. Remise à zéro des variables de jeu
-    scores = { 1: 0, 2: 0 };
+    // 1. Récupère le nombre de joueurs choisi
+    const countSelect = document.getElementById('player-count');
+    numPlayers = countSelect ? Number(countSelect.value) : 2;
+
+    // 2. Remise à zéro des variables de jeu
+    scores = {};
+    for (let i = 1; i <= numPlayers; i++) {
+        scores[i] = 0;
+    }
     currentPlayer = 1;
     currentBeat = 0;
     currentChord = null;
@@ -45,7 +62,11 @@ function newGame() {
     melodySequence = [];
     if (typeof measureCount !== 'undefined') measureCount = 0;
 
-    // 2. Désélection des cartes
+    // 3. Regénère les boîtes de score et met à jour le joueur actif
+    renderScoreBoxes();
+    updateActivePlayerUI();
+
+    // 4. Désélection des cartes
     selectedNote = null;
     selectedRhythmId = null;
     selectedBeats = 0;
@@ -54,21 +75,21 @@ function newGame() {
         card.classList.remove('selected');
     });
 
-    // 3. Mise à jour des scores et du joueur actif
+    // 5. Mise à jour des scores et du joueur actif
     document.getElementById('score1').textContent = '0';
     document.getElementById('score2').textContent = '0';
     document.getElementById('turn-display').textContent = 'Tour : Joueur 1';
     document.getElementById('p1-box').classList.add('active');
     document.getElementById('p2-box').classList.remove('active');
 
-    // 4. Nettoyage de la portée centrale et de l'accord
+    // 6. Nettoyage de la portée centrale et de l'accord
     document.getElementById('played-notes-layer').innerHTML = '';
     const chordLayer = document.getElementById('chord-notes-layer');
     if (chordLayer) chordLayer.innerHTML = '';
     const chordDisplay = document.getElementById('chord-display');
     if (chordDisplay) chordDisplay.textContent = 'Accord : (défini par la 1ère note)';
 
-    // 5. Nettoyage de la portée générale en bas de page
+    // 7. Nettoyage de la portée générale en bas de page
     const generalStaff = document.getElementById('general-staff');
     if (generalStaff) {
         generalStaff.innerHTML = '<p class="empty-msg">Aucune mesure terminée pour le moment.</p>';
@@ -76,6 +97,32 @@ function newGame() {
 
     updateBeatDisplay();
     setMessage('Nouvelle partie démarrée ! Joueur 1, posez la première note.', '#2980b9');
+}
+
+// Génère dynamiquement les boîtes de score selon numPlayers
+function renderScoreBoxes() {
+    const container = document.getElementById('players-container');
+    if (!container) return;
+
+    let html = '';
+    for (let i = 1; i <= numPlayers; i++) {
+        const activeClass = (i === currentPlayer) ? 'active' : '';
+        html += `
+            <div id="p${i}-box" class="player-box ${activeClass}">
+                Joueur ${i} : <span id="score${i}">${scores[i] || 0}</span> pts
+            </div>
+        `;
+    }
+    container.innerHTML = html;
+}
+
+// Met à jour la surbrillance du joueur actif et le texte du tour
+function updateActivePlayerUI() {
+    document.getElementById('turn-display').textContent = 'Tour : Joueur ' + currentPlayer;
+    for (let i = 1; i <= numPlayers; i++) {
+        const box = document.getElementById(`p${i}-box`);
+        if (box) box.classList.toggle('active', i === currentPlayer);
+    }
 }
 
 function renderCards(notes, rythmes) {
@@ -271,10 +318,8 @@ function playTurn() {
     updateBeatDisplay();
     setMessage(`Joueur ${currentPlayer} joue ${selectedNote} (${label}) → +${pts} points !`, '#27ae60');
 
-    currentPlayer = (currentPlayer === 1) ? 2 : 1;
-    document.getElementById('turn-display').textContent = 'Tour : Joueur ' + currentPlayer;
-    document.getElementById('p1-box').classList.toggle('active', currentPlayer === 1);
-    document.getElementById('p2-box').classList.toggle('active', currentPlayer === 2);
+    currentPlayer = (currentPlayer % numPlayers) + 1;
+    updateActivePlayerUI();
 
 }
 

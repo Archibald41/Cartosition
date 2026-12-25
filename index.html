@@ -10,9 +10,11 @@
     <h1>🎵 Jeu de Cartes Musical</h1>
 
     <div class="scoreboard">
-        <div id="p1-box" class="player-score active">Joueur 1 : <span id="score1">0</span> pts</div>
-        <div id="p2-box" class="player-score">Joueur 2 : <span id="score2">0</span> pts</div>
+        <div id="players-container" class="scores-container"></div>
+        <!-- <div id="p1-box" class="player-score active">Joueur 1 : <span id="score1">0</span> pts</div>
+        <div id="p2-box" class="player-score">Joueur 2 : <span id="score2">0</span> pts</div> -->
     </div>
+    <!-- <div id="players-container" class="scores-container"></div> -->
 
     <div class="stage">
         <div class="chord-title" id="chord-display">Chargement...</div>
@@ -112,6 +114,16 @@
     <!-- Ligne 2 : Écoute et réinitialisation -->
     <div class="btn-row">
         <button class="play-btn" onclick="playSong()">▶ Ecouter Melodie</button>
+        <select id="player-count" title="Nombre de joueurs">
+            <option value="1">1 joueur</option>
+            <option value="2" selected>2 joueurs</option>
+            <option value="3">3 joueurs</option>
+            <option value="4">4 joueurs</option>
+            <option value="5">5 joueurs</option>
+            <option value="6">6 joueurs</option>
+            <option value="7">7 joueurs</option>
+            <option value="8">8 joueurs</option>
+        </select>
         <button class="new-game-btn" onclick="newGame()">🔄 Nouvelle partie</button>
     </div>
 
