@@ -1,0 +1,224 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #2c3e50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 5px;
+}
+
+.scoreboard {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 15px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    font-size: 1.2em;
+}
+
+.player-score.active {
+    font-weight: bold;
+    color: #e74c3c;
+    border-bottom: 3px solid #e74c3c;
+}
+
+.stage {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 95%;
+    max-width: 1100px;
+    margin-bottom: 20px;
+}
+
+#staff {
+    width: 100%;
+    height: auto;
+}
+
+.chord-title {
+    font-size: 2em;
+    font-weight: bold;
+    color: #34495e;
+    margin-bottom: 10px;
+}
+
+.legend {
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.dot-red {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.dot-blue {
+    color: #2980b9;
+    font-weight: bold;
+}
+
+.dot-green {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.info-bar {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.hand-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.card-group {
+    background: #ecf0f1;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.card {
+    background: white;
+    border: 2px solid #bdc3c7;
+    border-radius: 8px;
+    width: 55px;
+    height: 75px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2em;
+    transition: transform 0.15s, border-color 0.15s;
+    user-select: none;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card.selected {
+    border-color: #27ae60;
+    background-color: #e8f8f5;
+    transform: translateY(-6px);
+}
+
+.card small {
+    font-size: 0.55em;
+    color: #7f8c8d;
+    margin-top: 4px;
+}
+
+button {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0 5px;
+}
+
+button:hover {
+    background-color: #219150;
+}
+
+button.reset-btn {
+    background-color: #7f8c8d;
+}
+
+button.reset-btn:hover {
+    background-color: #636e72;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    min-height: 24px;
+}
+
+.general-stage h2 {
+    margin-top: 0;
+    font-size: 1.3em;
+    color: #34495e;
+}
+
+#general-staff {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    row-gap: 20px;
+    justify-content: flex-start;
+    align-items: center;
+    min-height: 120px;
+}
+
+.measure-copy {
+    height: auto;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.empty-msg {
+    color: #95a5a6;
+    font-style: italic;
+}
+
+button.undo-btn {
+    background-color: #e67e22;
+}
+
+button.undo-btn:hover {
+    background-color: #d35400;
+}
+
+button.new-game-btn {
+    background-color: #c0392b;
+}
+
+button.new-game-btn:hover {
+    background-color: #962d22;
+}
+
+button.end-game-btn {
+    background-color: #27ae60;
+}
+
+button.end-game-btn:hover {
+    background-color: #1e8449;
+}
+
+.btn-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap; /* Utile si l'écran est étroit */
+}

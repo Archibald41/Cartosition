@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu de Cartes Musical</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🎵 Jeu de Cartes Musical</h1>
+
+    <div class="scoreboard">
+        <div id="p1-box" class="player-score active">Joueur 1 : <span id="score1">0</span> pts</div>
+        <div id="p2-box" class="player-score">Joueur 2 : <span id="score2">0</span> pts</div>
+    </div>
+
+    <div class="stage">
+        <div class="chord-title" id="chord-display">Chargement...</div>
+        <div class="legend">
+            <span class="dot-red">● Fondamentale (5 x 𝅘𝅥𝅯 pts)</span> &nbsp;|&nbsp;
+            <span class="dot-blue">● Tierce & Quinte (3 x 𝅘𝅥𝅯 pts)</span> &nbsp;|&nbsp;
+            <span class="dot-green">● Quatrième & Septième (2 x 𝅘𝅥𝅯 pts)</span>
+        </div>
+
+        <!-- Portée musicale SVG (8 temps) -->
+        <svg id="staff" width="1400" height="170" viewBox="0 0 1400 170">
+            <!-- Les 5 lignes prolongées jusqu'à 1360 -->
+            <line x1="20" y1="50" x2="1360" y2="50" stroke="#333" stroke-width="1.5"/>
+            <line x1="20" y1="65" x2="1360" y2="65" stroke="#333" stroke-width="1.5"/>
+            <line x1="20" y1="80" x2="1360" y2="80" stroke="#333" stroke-width="1.5"/>
+            <line x1="20" y1="95" x2="1360" y2="95" stroke="#333" stroke-width="1.5"/>
+            <line x1="20" y1="110" x2="1360" y2="110" stroke="#333" stroke-width="1.5"/>
+
+            <!-- Barre de début, barre centrale (fin M1), barre de fin (M2) -->
+            <line x1="20" y1="50" x2="20" y2="110" stroke="#333" stroke-width="2"/>
+            <line x1="740" y1="50" x2="740" y2="110" stroke="#333" stroke-width="2"/>
+            <line x1="1360" y1="50" x2="1360" y2="110" stroke="#333" stroke-width="3"/>
+
+            <!-- Clé de sol & 4/4 (début) -->
+            <text x="26" y="102" font-size="72" fill="#2c3e50">𝄞</text>
+            <text x="72" y="76" font-size="28" font-weight="bold" fill="#2c3e50">4</text>
+            <text x="72" y="104" font-size="28" font-weight="bold" fill="#2c3e50">4</text>
+
+            <!-- Mesure 1 (repères de 160 à 720) -->
+            <text x="440" y="20" font-size="13" text-anchor="middle" fill="#7f8c8d">Mesure 1</text>
+            <line x1="160" y1="40" x2="160" y2="120" stroke="#e74c3c" stroke-dasharray="4"/>
+            <text x="160" y="145" font-size="14" font-weight="bold" text-anchor="middle" fill="#e74c3c">T1</text>
+            <line x1="300" y1="40" x2="300" y2="120" stroke="#e0e0e0" stroke-dasharray="4"/>
+            <text x="300" y="145" font-size="14" text-anchor="middle" fill="#7f8c8d">T2</text>
+            <line x1="440" y1="40" x2="440" y2="120" stroke="#e74c3c" stroke-dasharray="4"/>
+            <text x="440" y="145" font-size="14" font-weight="bold" text-anchor="middle" fill="#e74c3c">T3</text>
+            <line x1="580" y1="40" x2="580" y2="120" stroke="#e0e0e0" stroke-dasharray="4"/>
+            <text x="580" y="145" font-size="14" text-anchor="middle" fill="#7f8c8d">T4</text>
+
+            <!-- Mesure 2 (repères de 780 à 1340) -->
+            <text x="1060" y="20" font-size="13" text-anchor="middle" fill="#7f8c8d">Mesure 2</text>
+            <!--
+            <line x1="780" y1="40" x2="780" y2="120" stroke="#e74c3c" stroke-dasharray="4"/>
+            <text x="780" y="145" font-size="14" font-weight="bold" text-anchor="middle" fill="#e74c3c">T1</text>
+            <line x1="920" y1="40" x2="920" y2="120" stroke="#e0e0e0" stroke-dasharray="4"/>
+            <text x="920" y="145" font-size="14" text-anchor="middle" fill="#7f8c8d">T2</text>
+            <line x1="1060" y1="40" x2="1060" y2="120" stroke="#e74c3c" stroke-dasharray="4"/>
+            <text x="1060" y="145" font-size="14" font-weight="bold" text-anchor="middle" fill="#e74c3c">T3</text>
+            <line x1="1200" y1="40" x2="1200" y2="120" stroke="#e0e0e0" stroke-dasharray="4"/>
+            <text x="1200" y="145" font-size="14" text-anchor="middle" fill="#7f8c8d">T4</text>
+            -->
+
+            <g id="chord-notes-layer"></g>
+            <g id="played-notes-layer"></g>
+        </svg>
+
+        <div class="info-bar">
+            <span id="beat-display">Position dans la mesure : 0 / 4 temps</span>
+            <span id="turn-display">Tour : Joueur 1</span>
+        </div>
+    </div>
+
+    <div class="hand-container">
+        <div class="card-group">
+            <strong>1. Choisissez une Note</strong>
+            <div class="cards" id="note-cards">
+                <!-- Généré dynamiquement par JS depuis api.php -->
+            </div>
+        </div>
+
+        <div class="card-group">
+            <strong>2. Choisissez un Rythme</strong>
+            <div class="cards" id="rhythm-cards">
+                <!-- Généré dynamiquement par JS depuis api.php -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Ligne 1 : Actions en cours de partie -->
+    <div class="btn-row">
+        <button onclick="playTurn()">Déposer le couple de cartes</button>
+        <button class="undo-btn" onclick="undoLastMove()">↩ Annuler dernier coup</button>
+    </div>
+
+    <!-- Ligne 2 : Écoute et réinitialisation -->
+    <div class="btn-row">
+        <button class="play-btn" onclick="playSong()">▶ Ecouter Melodie</button>
+        <button class="new-game-btn" onclick="newGame()">🔄 Nouvelle partie</button>
+    </div>
+
+    <div id="message"></div>
+
+    <!-- Portée générale classique -->
+    <div class="stage general-stage">
+        <h2>🎼 Portée générale</h2>
+        <div id="general-staff">
+            <p class="empty-msg">Aucune mesure terminée pour le moment.</p>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
