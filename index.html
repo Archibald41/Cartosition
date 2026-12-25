@@ -43,14 +43,26 @@
 
             <!-- Mesure 1 (repères de 160 à 720) -->
             <text x="440" y="20" font-size="13" text-anchor="middle" fill="#7f8c8d">Mesure 1</text>
-            <line x1="160" y1="40" x2="160" y2="120" stroke="#e74c3c" stroke-dasharray="4"/>
+            <line x1="160" y1="40" x2="160" y2="120" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4"/>
             <text x="160" y="145" font-size="14" font-weight="bold" text-anchor="middle" fill="#e74c3c">T1</text>
-            <line x1="300" y1="40" x2="300" y2="120" stroke="#e0e0e0" stroke-dasharray="4"/>
+            <line x1="195" y1="40" x2="195" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="230" y1="40" x2="230" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="265" y1="40" x2="265" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="300" y1="40" x2="300" y2="120" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="4"/>
             <text x="300" y="145" font-size="14" text-anchor="middle" fill="#7f8c8d">T2</text>
-            <line x1="440" y1="40" x2="440" y2="120" stroke="#e74c3c" stroke-dasharray="4"/>
+            <line x1="335" y1="40" x2="335" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="370" y1="40" x2="370" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="405" y1="40" x2="405" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="440" y1="40" x2="440" y2="120" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4"/>
             <text x="440" y="145" font-size="14" font-weight="bold" text-anchor="middle" fill="#e74c3c">T3</text>
-            <line x1="580" y1="40" x2="580" y2="120" stroke="#e0e0e0" stroke-dasharray="4"/>
+            <line x1="475" y1="40" x2="475" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="510" y1="40" x2="510" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="545" y1="40" x2="545" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="580" y1="40" x2="580" y2="120" stroke="#e0e0e0" stroke-width="2" stroke-dasharray="4"/>
             <text x="580" y="145" font-size="14" text-anchor="middle" fill="#7f8c8d">T4</text>
+            <line x1="615" y1="40" x2="615" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="650" y1="40" x2="650" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
+            <line x1="685" y1="40" x2="685" y2="120" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="4"/>
 
             <!-- Mesure 2 (repères de 780 à 1340) -->
             <text x="1060" y="20" font-size="13" text-anchor="middle" fill="#7f8c8d">Mesure 2</text>
@@ -108,6 +120,10 @@
     <!-- Portée générale classique -->
     <div class="stage general-stage">
         <h2>🎼 Portée générale</h2>
+        <div class="tempo-control">
+            <label for="tempo-input">Tempo (BPM) :</label>
+            <input type="number" id="tempo-input" value="100" min="40" max="240" step="5">
+        </div>
         <div id="general-staff">
             <p class="empty-msg">Aucune mesure terminée pour le moment.</p>
         </div>

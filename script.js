@@ -20,7 +20,11 @@ let selectedBeats = 0;
 let selectedSymbol = '';
 
 let moveHistory = [];
+
 let melodySequence = [];
+let currentAudioCtx = null;
+let stopTimeoutId = null;
+let activeOscillators = [];
 
 // Chargement des données sans serveur
 function initGame() {
@@ -550,6 +554,9 @@ function playTone(audioCtx, freq, startTime, duration, volume, type = 'triangle'
 
     osc.start(startTime);
     osc.stop(startTime + duration);
+
+    // Mémorise l'oscillateur pour pouvoir le couper instantanément
+    activeOscillators.push(osc);
 }
 
 // Bouton "Play song" : archive la mesure en cours (si complète) et joue tout
@@ -562,6 +569,13 @@ function playSong() {
         document.getElementById('played-notes-layer').innerHTML = '';
     }
 
+    // Si une lecture est déjà en cours, un second clic l'arrête immédiatement
+    if (currentAudioCtx) {
+        stopSong();
+        setMessage('Lecture arrêtée.', '#e67e22');
+        return;
+    }
+
     if (melodySequence.length === 0) {
         setMessage('Aucune note à jouer pour le moment !', '#e67e22');
         return;
@@ -569,12 +583,23 @@ function playSong() {
 
     // Crée le contexte audio du navigateur
     const AudioContext = window.AudioContext || window.webkitAudioContext;
-    const audioCtx = new AudioContext();
+    currentAudioCtx = new AudioContext();
+    //const audioCtx = new AudioContext();
 
-    const tempoBPM = 100; // Vitesse de lecture (100 battements par minute)
+    // Met à jour le texte du bouton
+    const playBtn = document.querySelector('.play-btn');
+    if (playBtn) playBtn.textContent = '⏹ Arrêter';
+
+    // Tempo
+    // const tempoBPM = 100; // Vitesse de lecture (100 battements par minute)
+    const tempoInput = document.getElementById('tempo-input');
+    let tempoBPM = tempoInput ? Number(tempoInput.value) : 100;
+
+    if (isNaN(tempoBPM) || tempoBPM < 40) tempoBPM = 40;
+    if (tempoBPM > 240) tempoBPM = 240;
+
     const secPerBeat = 60 / tempoBPM;
-
-    let time = audioCtx.currentTime + 0.1;
+    let time = currentAudioCtx.currentTime + 0.1;
     let measureBeat = 0;
 
     setMessage('Lecture de la mélodie et des accords en cours...', '#27ae60');
@@ -589,7 +614,7 @@ function playSong() {
                 const freq = NOTE_FREQS[chordNote];
                 if (freq) {
                     // freq / 2 = une octave en dessous pour accompagner proprement la mélodie
-                    playTone(audioCtx, freq / 2, time, chordDuration, 0.08, 'sine');
+                    playTone(currentAudioCtx, freq / 2, time, chordDuration, 0.08, 'sine');
                 }
             });
         }
@@ -598,7 +623,7 @@ function playSong() {
         if (item.note !== 'Soupir') {
             const freq = NOTE_FREQS[item.note];
             if (freq) {
-                playTone(audioCtx, freq, time, duration * 0.95, 0.22, 'triangle');
+                playTone(currentAudioCtx, freq, time, duration * 0.95, 0.22, 'triangle');
             }
         }
 
@@ -609,8 +634,15 @@ function playSong() {
         }
     });
 
+    // Remet le bouton en mode "Ecouter" automatiquement à la fin de la mélodie
+    const totalMs = (time - currentAudioCtx.currentTime) * 1000;
+    stopTimeoutId = setTimeout(() => {
+        stopSong();
+        setMessage('Lecture terminée.', '#2980b9');
+    }, totalMs);
+
     // // Affiche le vainqueur à la fin de la lecture
-    // const totalMs = (time - audioCtx.currentTime) * 1000;
+    // const totalMs = (time - currentAudioCtx.currentTime) * 1000;
     // setTimeout(() => {
     //     let resultMsg = `Fin de partie ! Scores — Joueur 1 : ${scores[1]} pts | Joueur 2 : ${scores[2]} pts. `;
     //     if (scores[1] > scores[2]) resultMsg += '🏆 Victoire du Joueur 1 !';
@@ -619,6 +651,34 @@ function playSong() {
 
     //     setMessage(resultMsg, '#2980b9');
     // }, totalMs);
+}
+
+function stopSong() {
+    // 1. Coupe net toutes les notes programmées ou en cours
+    activeOscillators.forEach(osc => {
+        try {
+            osc.stop();
+            osc.disconnect();
+        } catch (e) {
+            // Ignore si la note est déjà terminée
+        }
+    });
+    activeOscillators = [];
+
+    // 2. Ferme le contexte audio
+    if (currentAudioCtx) {
+        currentAudioCtx.close().catch(() => {});
+        currentAudioCtx = null;
+    }
+
+    // 3. Annule le minuteur de fin
+    if (stopTimeoutId) {
+        clearTimeout(stopTimeoutId);
+        stopTimeoutId = null;
+    }
+
+    const playBtn = document.querySelector('.play-btn');
+    if (playBtn) playBtn.textContent = '▶ Ecouter Melodie';
 }
 
 initGame();
