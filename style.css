@@ -82,9 +82,11 @@ h1 {
 
 .hand-container {
     display: flex;
-    gap: 30px;
     justify-content: center;
     margin-bottom: 15px;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
 }
 
 .card-group {
@@ -92,6 +94,18 @@ h1 {
     padding: 15px;
     border-radius: 10px;
     text-align: center;
+    width: 100%;
+    text-align: center;
+}
+
+#note-cards,
+#rhythm-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 12px;
 }
 
 .cards {
